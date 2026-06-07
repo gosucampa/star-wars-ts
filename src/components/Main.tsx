@@ -4,15 +4,17 @@ import StarWars from "./StarWars.tsx";
 import AboutMe from "./AboutMe.tsx";
 import Contact from "./Contact.tsx";
 import {Route, Routes} from "react-router";
+import ErrorPage from "./ErrorPage.tsx";
 
 const Main = () => {
 
     return (
         <Routes>
             {[`/`,`/${navItems[0]}`].map(p => <Route key={p} path={p} element={<Home/>}/>)}
-            <Route path={`/${navItems[1]}`} element={<AboutMe/>}/>
+            {[`/${navItems[1]}`, `/${navItems[1]}/:heroId`].map(p => <Route key={p} path={p} element={<AboutMe/>}/>)}
             <Route path={`/${navItems[2]}`} element={<StarWars/>}/>
             <Route path={`/${navItems[3]}`} element={<Contact/>}/>
+            <Route path="*" element={<ErrorPage/>}/>
         </Routes>
     )
 
