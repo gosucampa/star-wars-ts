@@ -17,7 +17,7 @@ const AboutMe = () => {
 
     useEffect(() => {
         if (!(heroId in characters)) {
-            return
+            return;
         }
         changeHero(heroId)
         if (!hero)
