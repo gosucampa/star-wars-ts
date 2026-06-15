@@ -1,5 +1,8 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState} from "react";
 import {baseUrl, periodMonth} from "../utils/constants.ts";
+
+import ErrorPage from "./ErrorPage.tsx";
+import {useValidHero} from "../hooks/customHooks.ts";
 
 
 const Contact = () => {
@@ -11,6 +14,8 @@ const Contact = () => {
             return ['wait...']
         }
     });
+
+    const {isHeroValid} = useValidHero()
 
     useEffect(() => {
         const getPlanets = async () => {
@@ -28,9 +33,10 @@ const Contact = () => {
             getPlanets().then(() => console.log('Planets were loaded'))
         }
         return () => console.log('Contact components unmounted');
-    }, [])
-    // clear-both flex flex-col gap-4  p-5 rounded-md
-    return (
+    }, [planets.length])
+
+
+    return isHeroValid ? (
         <form className="w-4/5 rounded-[5px] mx-auto p-5 my-2" onSubmit={(e) => {
             e.preventDefault();
         }}>
@@ -62,7 +68,7 @@ const Contact = () => {
                     type="submit">Submit
             </button>
         </form>
-    )
+    ): <ErrorPage/>
 }
 
 

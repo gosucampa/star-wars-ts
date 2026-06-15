@@ -8,7 +8,7 @@ const Header = () => {
     return (
             <header className="rounded-t-3xl bg-gray-700/60">
                 <Navigation/>
-                <h1 className="text-center text-4xl py-6">{characters[hero].name}</h1>
+                <h1 className="text-center text-4xl py-6">{hero ? characters[hero].name : 'Error'}</h1>
             </header>
     )
 };
